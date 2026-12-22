@@ -2,7 +2,7 @@
 
 Work on `feature/f3-data` and open a PR into `main`.
 
-Own Server/Store.cs, Client/Reception.cs, Server/Reports.sql (new).
+Own Server/F3_Data/ and Client/F3_Data/Reception.cs (paths relative to ClinicSystem/).
 
 - [ ] Separate patients and visits. Add existing patient lookup, appointment time, pending referral routing and a ten-patient button. Persist a retryable batch with stable IDs. Show per-room status and position.
 - [ ] Own schema migrations and dispatch. Commit each transition, queue cursor and request result together. Integrate F2 and F4 services. Supply count, duplicate and state reconciliation SQL.

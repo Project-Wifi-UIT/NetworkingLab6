@@ -2,7 +2,7 @@
 
 Work on `feature/f1-network` and open a PR into `main`.
 
-Own Shared/Protocol.cs, Server/Program.cs, Client/Dashboard.cs, Checks/Program.cs.
+Own Shared/, Server/Program.cs, Server/F1_Network/, Client/F1_Network/ and Checks/Program.cs (paths relative to ClinicSystem/).
 
 - [ ] Extract a reusable TCP client. Serialize refresh and command updates so late snapshots cannot overwrite newer state. Add timeouts, reconnect and resend outstanding requests with their original IDs. Agree on new request fields with F2–F4 first.
 - [ ] Implement chunked uploads and downloads with transfer IDs on separate connections. Pass completed file references to F4. Test fragmented frames and interrupted transfers.

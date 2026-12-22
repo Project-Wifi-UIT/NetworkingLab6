@@ -2,7 +2,7 @@
 
 Work on `feature/f4-clinical` and open a PR into `main`.
 
-Own Client/Hearing.cs, Client/Endoscopy.cs, Client/Pharmacy.cs, Server/ClinicalService.cs (new).
+Own Client/F4_Clinical/ and Server/F4_Clinical/ClinicalService.cs (paths relative to ClinicSystem/).
 
 - [ ] Agree with F3 on results, prescriptions, dates and pending orders. Implement room calls, audiograms, endoscopy images and descriptions. Return each completed test to P1 once.
 - [ ] Expose dated multi-visit history to F2 and save prescriptions with follow-up date and next-visit referral. Add pharmacy waiting, ready, called and dispensed states. Reject dispensing without a prescription.

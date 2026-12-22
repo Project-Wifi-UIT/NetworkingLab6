@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Shared/Shared.csproj" />
+    <Compile Include="../Client/F1_Network/NetworkClient.cs" Link="F1_Network/NetworkClient.cs" />
+    <Compile Include="../Client/F1_Network/FileTransferClient.cs" Link="F1_Network/FileTransferClient.cs" />
+  </ItemGroup>
+</Project>
