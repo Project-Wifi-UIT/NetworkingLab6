@@ -1,0 +1,15 @@
+Work in Project-Wifi-UIT/NetworkingLab6 as F3. Implement SQLite persistence, reception and crash recovery for issue #3 on feature/f3-data.
+
+Read README.md, tasks/f3-data.md and the current source. Check git status and fetch origin. Preserve existing work. Start from the assigned branch with current main integrated. Keep .NET 10 WinForms, raw TCP, SQLite and Vietnamese UI text. Use synthetic data only.
+
+Own Server/Store.cs, Server/Reports.sql, Client/Reception.cs and database migrations. Publish schema and dispatch hooks early for F2 and F4.
+
+1. Migrate the starter database without losing existing registrations. Separate patients, visits, queue entries and request results. Persist state, stable ticket, lane order and cursor. Agree on result, prescription and pending-order tables with F4. Dispatch F2 and F4 handlers inside the same transaction as state, cursor and reply persistence.
+2. Build new and existing patient registration, appointment time, room status and projected positions. Route outstanding follow-up orders directly to the correct room exactly once. Add a ten-patient button. Persist pending operations before sending. Reuse IDs across clicks and reconnects with F1. Return the original result for identical retries and reject conflicting payloads.
+3. Supply runnable SQL for before/after counts, duplicate tickets, orphan records and totals by valid state for one demo session.
+
+Verify D3–D5 and D7 using a disposable database. Compare exact order, IDs and states for about 20 visits across all six demo states before and after a forced server stop. Drop the first acknowledgement and repeat registration three times. Expect one ticket. Start two ten-patient batches from separate desks, kill the server after about one second and recover. Assert exactly 20 additional patients and visits with unique numbers. Reconcile all session totals.
+
+Keep changes within your files. F1 owns shared DTOs and transport, F2 scheduling and P1, F3 migrations and dispatch, F4 clinical services. If a dependency is pending, test your logic with a local test double and document the exact interface needed. Keep production code buildable and flag anything awaiting integration.
+
+Run dotnet build Clinic.sln -c Release and dotnet run --project Checks -c Release plus focused tests. Report changed files, commands, observed results and any untested LAN or manual cases. Commit only your changes, push your assigned branch and open a PR into main referencing #3. Do not force-push or merge the PR.

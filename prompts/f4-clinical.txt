@@ -1,0 +1,15 @@
+Work in Project-Wifi-UIT/NetworkingLab6 as F4. Implement rooms 2–4, patient history and prescriptions for issue #4 on feature/f4-clinical.
+
+Read README.md, tasks/f4-clinical.md and the current source. Check git status and fetch origin. Preserve existing work. Start from the assigned branch with current main integrated. Keep .NET 10 WinForms, raw TCP, SQLite and Vietnamese UI text. Use synthetic data only.
+
+Own Client/Hearing.cs, Client/Endoscopy.cs, Client/Pharmacy.cs and Server/ClinicalService.cs. Coordinate persistence with F3, attachment IDs with F1 and the history view with F2.
+
+1. Add room-specific queues and calls. Save timestamped audiograms for P2 and images with descriptions for P3. Associate completed uploads with the correct patient, visit and test. Reject invalid transitions. Complete each pending order and enqueue the original ticket back into P1 exactly once in F3's transaction.
+2. Provide F2 with dated current and prior test results, image references and prescriptions. Save medication details, follow-up date and optional next-visit order. Keep next-visit orders separate from current referrals. Give F3 a way to route the next registration.
+3. Implement pharmacy waiting, ready, called and dispensed transitions. Display a clear Vietnamese rejection when a prescription is missing. Prevent duplicate dispensing and remove discharged visits from active queues while preserving history.
+
+Verify D3, D6 and D7. Use synthetic visits to exercise direct referral, return and a retried completion. Open current and prior results at P1, including a ≥2 MB endoscopy image. Compare hashes with F1. Attempt dispensing for a P1 waiting patient, then complete a valid prescription and verify discharge in F3's report.
+
+Keep changes within your files. F1 owns shared DTOs and transport, F2 scheduling and P1, F3 migrations and dispatch, F4 clinical services. If a dependency is pending, test your logic with a local test double and document the exact interface needed. Keep production code buildable and flag anything awaiting integration.
+
+Run dotnet build Clinic.sln -c Release and dotnet run --project Checks -c Release plus focused tests. Report changed files, commands, observed results and any untested LAN or manual cases. Commit only your changes, push your assigned branch and open a PR into main referencing #4. Do not force-push or merge the PR.

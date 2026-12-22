@@ -6,10 +6,10 @@ ENT clinic starter for Đề B. Open **Clinic.sln** on Windows with the .NET 10 
 
 | Member | Branch and checklist | Deliverable |
 |---|---|---|
-| F1 | [feature/f1-network](tasks/f1-network.md) | TCP, reconnect and image transfer |
-| F2 | [feature/f2-queue](tasks/f2-queue.md) | Queue fairness and room 1 |
-| F3 | [feature/f3-data](tasks/f3-data.md) | SQLite, reception and recovery |
-| F4 | [feature/f4-clinical](tasks/f4-clinical.md) | Rooms 2–4, history and prescriptions |
+| F1 | [feature/f1-network](tasks/f1-network.md) · [Copy prompt](prompts/f1-network.txt) | TCP, reconnect and image transfer |
+| F2 | [feature/f2-queue](tasks/f2-queue.md) · [Copy prompt](prompts/f2-queue.txt) | Queue fairness and room 1 |
+| F3 | [feature/f3-data](tasks/f3-data.md) · [Copy prompt](prompts/f3-data.txt) | SQLite, reception and recovery |
+| F4 | [feature/f4-clinical](tasks/f4-clinical.md) · [Copy prompt](prompts/f4-clinical.txt) | Rooms 2–4, history and prescriptions |
 
 Each person clones the repository and switches to their branch. Example for F2, with the last four commands run after editing.
 
