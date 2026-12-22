@@ -62,6 +62,8 @@ internal sealed class ConsultationForm : Form
     private ConsultationHistory[] historyItems = [];
     private ConsultationCommand? pending;
     private bool busy;
+    private bool refreshing;
+    private int commandVersion;
 
     public ConsultationForm(IConsultationGateway gateway)
     {
@@ -149,7 +151,12 @@ internal sealed class ConsultationForm : Form
         return Group("Kê toa thuốc", fields);
     }
 
-    private static DataGridView CreateGrid() => new()
+    private sealed class BufferedGrid : DataGridView
+    {
+        public BufferedGrid() => DoubleBuffered = true;
+    }
+
+    private static DataGridView CreateGrid() => new BufferedGrid()
     {
         Dock = DockStyle.Fill, ReadOnly = true, AllowUserToAddRows = false, AllowUserToDeleteRows = false,
         AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill, SelectionMode = DataGridViewSelectionMode.FullRowSelect,
@@ -172,13 +179,21 @@ internal sealed class ConsultationForm : Form
 
     private async Task RefreshSnapshot()
     {
-        if (busy || IsDisposed) return;
-        busy = true;
-        UpdateButtons();
-        try { ApplySnapshot(await gateway.GetSnapshotAsync(lifetime.Token)); }
-        catch (Exception ex) when (!IsDisposed) { SetStatus($"Không thể cập nhật phòng 1: {ex.Message}", true); }
-        catch (Exception) when (IsDisposed) { }
-        finally { busy = false; if (!IsDisposed) UpdateButtons(); }
+        if (busy || refreshing || IsDisposed) return;
+        refreshing = true;
+        // A command may finish while an earlier poll is still in flight.
+        int version = commandVersion;
+        try
+        {
+            var snapshot = await gateway.GetSnapshotAsync(lifetime.Token);
+            if (version == commandVersion && !IsDisposed) ApplySnapshot(snapshot);
+        }
+        catch (Exception ex)
+        {
+            if (version == commandVersion && !IsDisposed)
+                SetStatus($"Không thể cập nhật phòng 1: {ex.Message}", true);
+        }
+        finally { refreshing = false; }
     }
 
     private async Task SendForCurrent(string action, string? examNotes = null)
@@ -206,6 +221,7 @@ internal sealed class ConsultationForm : Form
     private async Task SendCommand(ConsultationCommand command)
     {
         if (busy || IsDisposed || (pending is not null && pending.Id != command.Id)) return;
+        commandVersion++;
         pending = command;
         busy = true;
         UpdateButtons();
@@ -229,14 +245,34 @@ internal sealed class ConsultationForm : Form
         finally { busy = false; if (!IsDisposed) UpdateButtons(); }
     }
 
+    private void UpdateQueue(ConsultationPatient[] waiting)
+    {
+        // Keep the grid, selection and scroll position intact during routine polls.
+        int index = 0;
+        foreach (var item in waiting.OrderBy(v => v.Position))
+        {
+            string position = item.Position?.ToString() ?? "";
+            if (index == queue.Rows.Count)
+                queue.Rows.Add(item.TicketNumber, item.Name, item.Lane, position);
+            else
+            {
+                var cells = queue.Rows[index].Cells;
+                if (!Equals(cells[0].Value, item.TicketNumber)) cells[0].Value = item.TicketNumber;
+                if (!Equals(cells[1].Value, item.Name)) cells[1].Value = item.Name;
+                if (!Equals(cells[2].Value, item.Lane)) cells[2].Value = item.Lane;
+                if (!Equals(cells[3].Value, position)) cells[3].Value = position;
+            }
+            index++;
+        }
+        while (queue.Rows.Count > index) queue.Rows.RemoveAt(queue.Rows.Count - 1);
+    }
+
     private void ApplySnapshot(ConsultationSnapshot snapshot, bool forceNotes = false)
     {
         if (IsDisposed) return;
         bool patientChanged = current?.VisitId != snapshot.Current?.VisitId;
         current = snapshot.Current;
-        queue.Rows.Clear();
-        foreach (var item in snapshot.Waiting.OrderBy(v => v.Position))
-            queue.Rows.Add(item.TicketNumber, item.Name, item.Lane, item.Position?.ToString() ?? "");
+        UpdateQueue(snapshot.Waiting);
         patientLabel.Text = current is { } patient
             ? $"Đang khám: {patient.TicketNumber} • {patient.Name} | Thính lực: {(patient.HearingCompleted ? "Đã đo" : "Chưa đo")} | Nội soi: {(patient.EndoscopyCompleted ? "Đã soi" : "Chưa soi") }"
             : "Chưa có bệnh nhân đang khám";

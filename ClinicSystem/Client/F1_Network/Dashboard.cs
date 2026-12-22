@@ -63,7 +63,8 @@ partial class Dashboard : Form
             var reply = await client.SendOnceAsync(request, formCts.Token);
             if (!IsDisposed)
             {
-                grid.DataSource = reply.Queue;
+                if (grid.DataSource is not Ticket[] previous || !previous.SequenceEqual(reply.Queue))
+                    grid.DataSource = reply.Queue;
                 status.Text = $"Đã kết nối • {reply.Queue.Length} lượt";
             }
             return reply;
