@@ -2,7 +2,7 @@
 
 Work on `feature/f2-queue` and open a PR into `main`.
 
-Own Server/Schedule.cs, Server/QueueService.cs (new), Client/Consultation.cs.
+Own Server/F2_Queue/ and Client/F2_Queue/Consultation.cs (paths relative to ClinicSystem/).
 
 - [ ] Implement the rotation in README and unit tests. Provide Next, projected positions and transition validation. Give F3 the cursor and queue entry fields to persist atomically.
 - [ ] Build room 1 call, history display, exam notes, referrals and prescription controls. Use F4 history and prescription services. Reject repeated tests in the same visit with a visible reason.
