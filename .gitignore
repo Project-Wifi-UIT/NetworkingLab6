@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+.vs/
+.idea/
+*.user
+*.db*
+*.sqlite*
+DeB_LTMCB.pdf
+uploads/
+.env
+*.pfx
